@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-negro: #0F0A07;
+  --color-cascara: #1A100C;
+  --color-fermento: #231710;
+  --color-tueste: #2D1E14;
+  --color-tierra: #3E2B1F;
+  --color-oro: #C8A45C;
+  --color-oro-claro: #E3D5B8;
+  --color-pergamino: #F4EDE4;
+  --color-crema: #FAF6F0;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: #0F0A07;
+  color: #F4EDE4;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #C8A45C;
+}
+
+/* Grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Tempering Arc — fixed background layer */
+.tempering-arc {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Content sits above tempering arc */
+.content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0F0A07; }
+::-webkit-scrollbar-thumb { background: #3E2B1F; border-radius: 3px; }
+
+html { scroll-behavior: smooth; }
